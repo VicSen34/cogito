@@ -1033,21 +1033,37 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
     setState('connecting', 'Conectando con tu cuenta…');
     let db, user;
     try { [db, user] = await Promise.all([root.claude.use('db'), root.claude.use('user')]); } catch { /* treat as absent */ }
-    if (!db || !user) return setState('local', 'Sin sesión de Claude: el progreso se guarda solo en este dispositivo.');
+    if (!db || !user) return setState('local', 'Sin sesión de Claude: el progreso se guarda solo en este dispositivo. Para no perderlo, copia de vez en cuando el código de respaldo.');
     let id = null;
     try { id = await user.id(); } catch { /* none */ }
-    if (!id) return setState('local', 'Sin sesión de Claude: el progreso se guarda solo en este dispositivo.');
+    if (!id) return setState('local', 'Sin sesión de Claude: el progreso se guarda solo en este dispositivo. Para no perderlo, copia de vez en cuando el código de respaldo.');
+    // Viewers who may not write (anyone from outside the owner's account opening a shared
+    // link) can still play: progress just stays on this device.
+    const NO_ACCESS = 'Puedes jugar con normalidad, pero esta cuenta no tiene permiso para guardar en la nube, así que el progreso se guarda solo en este dispositivo. Para no perderlo si cambias de móvil o borras los datos del navegador, copia de vez en cuando el código de respaldo.';
+    let may = null;
+    try { may = user.can ? await user.can('data.write') : null; } catch { /* unknown */ }
+    if (may === false) return setState('local', NO_ACCESS);
 
     const docs = {};
+    let denied = false;
     const refresh = () => {
       const all = Object.values(docs);
-      if (all.some((d) => d.failed)) return;
-      if (all.every((d) => d.confirmed)) {
+      if (denied || all.some((d) => d.failed)) return;
+      // Only "synced" once the cloud really holds what this device has.
+      if (all.every((d) => d.confirmed && !d.missing && !d.dirty && !d.timer && !d.writing)) {
         S.lastSync = Date.now();
         setState('synced', 'Sincronizado con tu cuenta de Claude: abre esta app en el móvil o en el ordenador y seguirás donde lo dejaste.');
       }
     };
+    // A well-formed write is refused only when this viewer may not save here.
+    const deny = () => {
+      if (denied) return;
+      denied = true;
+      for (const d of Object.values(docs)) { d.failed = true; clearTimeout(d.timer); clearTimeout(d.loadTimer); d.unsub && d.unsub(); }
+      setState('local', NO_ACCESS);
+    };
     const fail = (d, e) => {
+      if (denied) return;
       d.failed = true;
       const code = e && e.code;
       setState('error', code === 'quota_exceeded'
@@ -1061,19 +1077,21 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
       clearTimeout(d.timer);
       d.timer = 0;
       const entries = LG.store.entries(d.pick);
-      if (d.remote && sameEntries(entries, d.remote)) return;
+      if (!d.missing && d.remote && sameEntries(entries, d.remote)) { refresh(); return; }
       d.writing = true;
       d.dirty = false;
       try {
         await d.ref.set({ v: 2, at: Date.now(), json: JSON.stringify(entries) });
         d.remote = entries;
-        refresh();
+        d.missing = false;
       } catch (e) {
         const code = e && e.code;
         if (code === 'unavailable' || code === 'resource_exhausted') d.dirty = true;
+        else if (code === 'invalid_argument') deny();
         else fail(d, e);
       }
       d.writing = false;
+      refresh();
       if (d.dirty) schedule(d, 3000);
     }
     function schedule(d, ms = 1500) {
@@ -1096,10 +1114,11 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
         LG.store.merge(remote);
         if (!snap.metadata.fromCache) {
           d.confirmed = true;
+          d.missing = !snap.exists; // first visit: create it (and learn whether we may save)
           clearTimeout(d.loadTimer);
         }
         d.remote = remote;
-        if (d.confirmed && (d.dirty || !sameEntries(LG.store.entries(pick), remote))) schedule(d, 400);
+        if (d.confirmed && (d.dirty || d.missing || !sameEntries(LG.store.entries(pick), remote))) schedule(d, 400);
         refresh();
       }, (e) => fail(d, e));
     }
