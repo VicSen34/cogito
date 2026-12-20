@@ -9,6 +9,7 @@
     { id: 'numeros', name: 'Números' },
     { id: 'logica', name: 'Lógica' },
     { id: 'caminos', name: 'Caminos' },
+    { id: 'palabras', name: 'Palabras' },
     { id: 'rapidos', name: 'Partida rápida' },
   ];
   const TITLES = ['Novato', 'Aprendiz', 'Pensador', 'Analista', 'Estratega', 'Detective', 'Sabio', 'Maestro', 'Gran maestro', 'Leyenda'];

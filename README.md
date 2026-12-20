@@ -19,6 +19,7 @@ App de juegos de lógica generados al momento, en español. Sin dependencias ni 
 | Sol y Luna | Binario 6×6 con signos = y × | 6×6 |
 | Recorrido | Un trazo por todas las casillas siguiendo los números | 5×5 → 8×8 |
 | Binario | Equilibra dos colores | 6×6 → 12×12 |
+| Palabra | Adivina la palabra oculta con pistas de colores (tipo Wordle) | 5–6 letras |
 | Código | Descifra el código de colores (tipo Mastermind) | 4–5 posiciones |
 | Calcudoku | Cuadrado latino con jaulas aritméticas | 4×4 → 7×7 |
 | Hitori | Tacha repetidos sin aislar zonas | 5×5 → 9×9 |
@@ -36,6 +37,7 @@ js/core.js          RNG con semilla, registro, almacenamiento con marcas de tiem
 js/sync.js          sincronización con la base de datos del artifact (por usuario) + código de respaldo
 js/numbergrid.js    tablero compartido de Sudoku / Calcudoku
 js/puzzles/*.js     un archivo por juego: generador + solver + interfaz
+js/words.js         palabras de 5 y 6 letras (generado desde wspanish; soluciones comunes + intentos válidos)
 js/riddles.js       acertijos
 js/app.js           navegación, inicio, progreso, ajustes, partida, XP y logros
 test/               tests de generadores (node test/generators.test.js [juego] [repeticiones])

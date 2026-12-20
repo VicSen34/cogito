@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'js');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const files = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => f === 'core.js' || f.startsWith('puzzles/'));
+const files = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => f === 'core.js' || f === 'words.js' || f.startsWith('puzzles/'));
 for (const f of files)
   vm.runInThisContext(fs.readFileSync(path.join(dir, f), 'utf8'), { filename: f });
 const LG = globalThis.LG;
@@ -58,6 +58,23 @@ for (const p of LG.puzzles) {
       } else if (p.id === 'solyluna') {
         assert(LG.solyluna.count(out.puzzle, new Map(out.signs), 2) === 1, 'solyluna unique');
         if (k === 0) console.log('  givens', out.puzzle.filter((v) => v >= 0).length, 'signs', out.signs.length);
+      } else if (p.id === 'palabra') {
+        const P = LG.palabra, W = P.words(out.len);
+        assert(out.word.length === out.len && W.valid.has(out.word), 'palabra answer valid');
+        if (k === 0 && d === p.difficulties[0]) {
+          for (const L of [5, 6]) {
+            const w = P.words(L);
+            assert(w.answers.every((a) => a.length === L && /^[a-zñ]+$/.test(a)), 'palabra answers ' + L);
+            assert(new Set(w.answers).size === w.answers.length, 'palabra answers unique ' + L);
+            assert(LG.WORDS['g' + L].length % L === 0, 'palabra guesses ' + L);
+            console.log(`  ${L} letras: ${w.answers.length} soluciones, ${w.valid.size} válidas`);
+          }
+          assert(P.score('perro', 'rorro').join() === '0,0,2,2,2', 'palabra score dup');
+          assert(P.score('arbol', 'llama').join() === '1,0,1,0,0', 'palabra score present');
+          assert(P.score('canal', 'aaaaa').join() === '0,2,0,2,0', 'palabra score greens');
+          assert(P.strictError(['carta'], 'cerdo', 'sopla') !== null && P.strictError(['carta'], 'cerdo', 'curva') === null, 'palabra strict');
+          assert(P.norm('CANCIÓN') === 'cancion' && P.norm('Ñu') === 'ñu', 'palabra norm');
+        }
       } else if (p.id === 'codigo') {
         const sc = LG.codigo.score(out.code, out.code);
         assert(sc[0] === out.pegs, 'codigo self score');
