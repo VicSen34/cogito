@@ -80,6 +80,10 @@
     }))));
     host.append(el('div', { class: 'wwrap' },
       secret, grid, kb,
+      el('div', { class: 'w-legend' },
+        el('span', null, el('i', { style: '--c:var(--w2)' }), 'En su sitio'),
+        el('span', null, el('i', { style: '--c:var(--w1)' }), 'Está, en otra posición'),
+        el('span', null, el('i', { style: '--c:var(--w0)' }), 'No está')),
       el('p', { class: 'muted small center' }, `${len} letras · ${tries} intentos${strict ? ' · modo estricto: usa todas las pistas' : ''} · sin tildes`)));
 
     function render() {
