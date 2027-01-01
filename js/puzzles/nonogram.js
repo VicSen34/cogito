@@ -89,12 +89,13 @@
     return { rows, cols };
   }
 
-  function generate(difficulty, rng) {
+  // `legacy` rebuilds games saved before v2, when half the pictures were mirrored
+  // (which gave away half the board as soon as you noticed).
+  function generate(difficulty, rng, legacy = false) {
     const [size, density] = SPEC[difficulty];
     const w = size, h = size;
     for (let attempt = 0; ; attempt++) {
-      // Mirror half the pictures for a more "drawn" look.
-      const mirror = rng.next() < 0.5;
+      const mirror = legacy && rng.next() < 0.5;
       const d = density + Math.min(attempt, 60) * 0.002;
       const sol = new Array(w * h).fill(0);
       for (let r = 0; r < h; r++) {
@@ -109,7 +110,7 @@
 
   function create(host, ctx) {
     const el = LG.el;
-    const { w, h, solution, rows, cols } = generate(ctx.difficulty, ctx.rng);
+    const { w, h, solution, rows, cols } = generate(ctx.difficulty, ctx.rng, !!ctx.saved && !ctx.saved.v);
     const N = w * h;
     const st = new Int8Array(N); // 0 empty, 1 filled, 2 crossed
     let hist = [], done = false, mode = 'fill', drag = null;
@@ -243,7 +244,7 @@
 
     renderAll();
     return {
-      save: () => ({ st: Array.from(st), h: [...hinted] }),
+      save: () => ({ v: 2, st: Array.from(st), h: [...hinted] }),
       undo() {
         if (done) return;
         const ch = hist.pop();

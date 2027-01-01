@@ -16,6 +16,7 @@ App de juegos de lógica generados al momento, en español. Sin dependencias ni 
 | Conecta | Une parejas de colores llenando el tablero (Numberlink) | 5×5 → 9×9 |
 | Fusión | Desliza y fusiona fichas (tipo 2048) | 4×4, 5×5 |
 | Nonograma | Pistas numéricas que esconden un dibujo | 5×5 → 20×20 |
+| Mosaico | Cada número cuenta las casillas pintadas de su 3×3 (Fill-a-Pix) | 6×6 → 15×15 |
 | Sol y Luna | Binario 6×6 con signos = y × | 6×6 |
 | Recorrido | Un trazo por todas las casillas siguiendo los números | 5×5 → 8×8 |
 | Binario | Equilibra dos colores | 6×6 → 12×12 |

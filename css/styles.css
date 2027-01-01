@@ -377,6 +377,18 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .ncell.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .ncell.x.hinted::before, .ncell.x.hinted::after { background: var(--ok); }
 .nboard.solved .ncell.x::before, .nboard.solved .ncell.x::after { opacity: 0; }
+.mosaic { --cs: 32px; display: grid; grid-template-columns: repeat(var(--w), var(--cs)); border: 2px solid var(--line-strong); border-radius: 4px; overflow: hidden; touch-action: none; user-select: none; }
+.zcell { width: var(--cs); height: var(--cs); display: grid; place-items: center; background: var(--surface-2); color: var(--ink); font-size: calc(var(--cs) * .52); font-weight: 700; box-shadow: inset 0 0 0 .5px var(--line); cursor: pointer; }
+.zcell.f { background: var(--ink); color: var(--bg); }
+.zcell.x { background: var(--surface); }
+.zcell.x:empty::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+.zcell.hinted { box-shadow: inset 0 0 0 2px var(--ok); }
+.zcell.ok { color: color-mix(in srgb, var(--ink) 32%, transparent); }
+.zcell.f.ok { color: color-mix(in srgb, var(--bg) 38%, transparent); }
+.zcell.over { color: var(--bad); }
+@media (hover: hover) { .zcell.zone { box-shadow: inset 0 0 0 1.5px var(--accent); } }
+.mosaic.solved .zcell { color: transparent; box-shadow: none; }
+.mosaic.solved .zcell::before { opacity: 0; }
 .swatch { width: 12px; height: 12px; display: inline-block; border-radius: 3px; }
 .swatch.fill { background: var(--ink); }
 .swatch.cross { border: 1.5px solid var(--muted); position: relative; }

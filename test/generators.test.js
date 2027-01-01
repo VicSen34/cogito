@@ -29,6 +29,13 @@ for (const p of LG.puzzles) {
         if (k === 0) console.log('  givens', out.puzzle.filter((v) => v >= 0).length, '/', out.n * out.n);
       } else if (p.id === 'nonogram') {
         assert(LG.nonogram.lineSolvable(out.rows, out.cols, out.w, out.h), 'nono solvable');
+        const mirrored = out.solution.every((v, i) => v === out.solution[(Math.floor(i / out.w) + 1) * out.w - 1 - (i % out.w)]);
+        if (d !== 'easy') assert(!mirrored, 'nono not mirrored');
+      } else if (p.id === 'mosaico') {
+        const M = LG.mosaico, S = M.solve(out.n, out.clue, true);
+        assert(S && S.every((v, i) => v === out.solution[i]), 'mosaico solvable to its solution');
+        assert(out.clue.every((c, i) => c < 0 || c === M.zone(i, out.n).reduce((a, j) => a + out.solution[j], 0)), 'mosaico clues');
+        if (k === 0) console.log('  clues', out.clue.filter((c) => c >= 0).length, '/', out.n * out.n);
       } else if (p.id === 'calcudoku') {
         assert(LG.calcudoku.countSolutions(out.n, out.cages, 2) === 1, 'calc unique');
         for (const cg of out.cages) assert(LG.calcudoku.satisfies(cg.op, cg.t, cg.cells.map((i) => out.solution[i])), 'cage ok');
