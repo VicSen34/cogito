@@ -5,12 +5,9 @@
   const XP = { easy: 10, medium: 20, hard: 35, expert: 50, master: 75 };
   const DAILY_DIFF = ['medium', 'hard', 'easy', 'hard', 'medium', 'expert', 'hard'];
   const CATS = [
-    { id: 'all', name: 'Todos' },
-    { id: 'numeros', name: 'Números' },
-    { id: 'logica', name: 'Lógica' },
-    { id: 'caminos', name: 'Caminos' },
-    { id: 'palabras', name: 'Palabras' },
-    { id: 'rapidos', name: 'Partida rápida' },
+    { id: 'pintar', name: 'Pintar casillas' },
+    { id: 'logica', name: 'Lógica y números' },
+    { id: 'rapidos', name: 'Partidas rápidas' },
   ];
   const TITLES = ['Novato', 'Aprendiz', 'Pensador', 'Analista', 'Estratega', 'Detective', 'Sabio', 'Maestro', 'Gran maestro', 'Leyenda'];
   let session = null; // active play view: { inst, stopTimer, modalOpen, ... }
@@ -143,6 +140,7 @@
 
   function route() {
     teardown();
+    document.querySelectorAll('.modal-back').forEach((m) => m.remove());
     window.scrollTo(0, 0);
     const [v, id, diff, seed] = current.replace(/^#\/?/, '').split('/');
     view = v || '';
@@ -211,13 +209,16 @@
           el('div', null, el('strong', null, p.name), el('span', { class: 'muted small' }, `${labelOf(p, s.diff)}${s.seed.startsWith('daily-') ? ' · Diario' : ''} · ${LG.fmtTime(s.secs || 0)}`)));
       }))) : null;
 
-    let cat = store.get('pref:cat', 'all');
-    const grid = el('section', { class: 'cards' });
-    const chips = CATS.map((c) => el('button', { class: 'chip', onclick: () => { cat = c.id; store.set('pref:cat', cat); draw(); } }, c.name));
-    function draw() {
-      chips.forEach((b, k) => b.classList.toggle('on', CATS[k].id === cat));
-      grid.replaceChildren(...LG.puzzles.filter((p) => cat === 'all' || p.cat === cat).map(card));
-    }
+    // Small tiles by group; tapping one opens its difficulties.
+    const tile = (p) => {
+      const n = P.perGame[p.id];
+      return el('button', { class: 'tile' + (getSave(p.id) ? ' started' : ''), onclick: () => modal((close) => [
+        el('button', { class: 'btn ghost icon-btn sheet-close', title: 'Cerrar', onclick: close }, '✕'), card(p)], { cls: 'sheet' }) },
+        el('span', { class: 'card-icon', html: p.icon }), el('strong', null, p.name),
+        el('span', { class: 'muted' }, n ? `${n} resuelto${n === 1 ? '' : 's'}` : 'Sin estrenar'));
+    };
+    const group = (name, games) => el('section', { class: 'group' }, el('h2', { class: 'section-title' }, name), el('div', { class: 'tiles' }, games.map(tile)));
+    const favs = LG.puzzles.filter((p) => P.perGame[p.id]).sort((a, b) => P.perGame[b.id] - P.perGame[a.id]).slice(0, 3);
     function card(p) {
       let diff = store.get('pref:diff:' + p.id, p.difficulties[0]);
       if (!p.difficulties.includes(diff)) diff = p.difficulties[0];
@@ -242,11 +243,10 @@
         el('div', { class: 'seg' }, segs),
         el('div', { class: 'card-foot' }, stat, actions));
     }
-    draw();
 
     shell('', el('main', { class: 'home' }, hero, dailyCard, cont,
-      el('div', { class: 'section-head' }, el('h2', { class: 'section-title' }, 'Juegos'), el('div', { class: 'chips' }, chips)),
-      grid,
+      favs.length ? group('Tus favoritos', favs) : null,
+      CATS.map((c) => group(c.name, LG.puzzles.filter((p) => p.cat === c.id))),
       el('footer', { class: 'foot muted small' }, LG.sync.state === 'synced' ? 'Tu progreso se sincroniza con tu cuenta.' : 'Tu progreso se guarda automáticamente.')));
   }
 

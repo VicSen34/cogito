@@ -233,7 +233,7 @@
   LG.register({
     id: 'minas',
     name: 'Minas',
-    cat: 'rapidos',
+    cat: 'logica',
     tagline: 'El buscaminas de siempre, pero sin tener que adivinar nunca.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 8×8', medium: 'Media 10×10', hard: 'Difícil 12×12', expert: 'Experto 14×14' },

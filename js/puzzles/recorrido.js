@@ -130,7 +130,7 @@
   LG.register({
     id: 'recorrido',
     name: 'Recorrido',
-    cat: 'caminos',
+    cat: 'rapidos',
     tagline: 'Un solo trazo por todas las casillas, pasando por los números en orden.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 5×5', medium: 'Media 6×6', hard: 'Difícil 7×7', expert: 'Experto 8×8' },

@@ -267,7 +267,7 @@
   LG.register({
     id: 'sudoku',
     name: 'Sudoku',
-    cat: 'numeros',
+    cat: 'logica',
     tagline: 'El clásico. Del 1 al 9 sin repetir en fila, columna ni caja.',
     difficulties: ['easy', 'medium', 'hard', 'expert', 'master'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.3 3v34M25.7 3v34M3 14.3h34M3 25.7h34" stroke="currentColor" stroke-width="1.2" opacity=".55"/><text x="8.6" y="12.4" font-size="8" text-anchor="middle" fill="currentColor" font-weight="700">5</text><text x="20" y="23.8" font-size="8" text-anchor="middle" fill="var(--accent)" font-weight="700">3</text><text x="31.4" y="35.2" font-size="8" text-anchor="middle" fill="currentColor" font-weight="700">8</text></svg>',

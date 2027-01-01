@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'js');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const files = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => f === 'core.js' || f === 'words.js' || f.startsWith('puzzles/'));
+const files = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => f === 'core.js' || f === 'shadegrid.js' || f === 'words.js' || f.startsWith('puzzles/'));
 for (const f of files)
   vm.runInThisContext(fs.readFileSync(path.join(dir, f), 'utf8'), { filename: f });
 const LG = globalThis.LG;
@@ -36,6 +36,18 @@ for (const p of LG.puzzles) {
         assert(S && S.every((v, i) => v === out.solution[i]), 'mosaico solvable to its solution');
         assert(out.clue.every((c, i) => c < 0 || c === M.zone(i, out.n).reduce((a, j) => a + out.solution[j], 0)), 'mosaico clues');
         if (k === 0) console.log('  clues', out.clue.filter((c) => c >= 0).length, '/', out.n * out.n);
+      } else if (p.id === 'nonocolor') {
+        assert(LG.nonocolor.lineSolvable(out.rows, out.cols, out.w, out.h), 'nonocolor solvable');
+      } else if (p.id === 'nurikabe' || p.id === 'tapa') {
+        const n = out.n, sol = out.solution, got = LG[p.id].solve(n, out.clue, true);
+        assert(got && got.every((v, i) => v === sol[i]), p.id + ' solvable to its solution');
+        assert(LG.shade.groups(n, (i) => sol[i] === 1).length === 1, p.id + ' one wall');
+        assert(!LG.shade.squares(n).some((q) => q.every((i) => sol[i])), p.id + ' no pools');
+        if (p.id === 'nurikabe') for (const c of LG.shade.groups(n, (i) => !sol[i])) {
+          const nums = c.map((i) => out.clue[i]).filter(Boolean);
+          assert(nums.length === 1 && nums[0] === c.length, 'nurikabe island size');
+        }
+        if (k === 0) console.log('  clues', out.clue.filter((c) => c).join(' '));
       } else if (p.id === 'calcudoku') {
         assert(LG.calcudoku.countSolutions(out.n, out.cages, 2) === 1, 'calc unique');
         for (const cg of out.cages) assert(LG.calcudoku.satisfies(cg.op, cg.t, cg.cells.map((i) => out.solution[i])), 'cage ok');

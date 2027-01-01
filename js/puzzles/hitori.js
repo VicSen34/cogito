@@ -228,7 +228,7 @@
   LG.register({
     id: 'hitori',
     name: 'Hitori',
-    cat: 'numeros',
+    cat: 'pintar',
     tagline: 'Tacha números repetidos sin dejar ninguna zona aislada.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="14.5" y="3" width="11" height="11.3" fill="currentColor"/><rect x="25.7" y="25.7" width="11.3" height="11.3" fill="currentColor"/><g font-size="8" font-weight="700" text-anchor="middle" fill="currentColor"><text x="8.7" y="11.6">2</text><text x="31.3" y="11.6">1</text><text x="20" y="23">3</text><text x="8.7" y="34.3">1</text></g><circle cx="20" cy="20.2" r="5.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg>',

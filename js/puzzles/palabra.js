@@ -177,7 +177,7 @@
   LG.register({
     id: 'palabra',
     name: 'Palabra',
-    cat: 'palabras',
+    cat: 'rapidos',
     tagline: 'Adivina la palabra oculta. Los colores te dicen qué letras están y dónde.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="2" y="13" width="11" height="14" rx="2.5" fill="#30a46c"/><rect x="14.5" y="13" width="11" height="14" rx="2.5" fill="#e2b714"/><rect x="27" y="13" width="11" height="14" rx="2.5" fill="currentColor" opacity=".25"/><text x="7.5" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">S</text><text x="20" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">O</text><text x="32.5" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif">L</text></svg>',

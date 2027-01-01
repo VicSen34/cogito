@@ -196,7 +196,7 @@
   LG.register({
     id: 'conecta',
     name: 'Conecta',
-    cat: 'caminos',
+    cat: 'rapidos',
     tagline: 'Une cada pareja de colores y llena todo el tablero sin cruzar caminos.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 5×5', medium: 'Media 6×6', hard: 'Difícil 8×8', expert: 'Experto 9×9' },

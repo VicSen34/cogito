@@ -199,7 +199,7 @@
   LG.register({
     id: 'calcudoku',
     name: 'Calcudoku',
-    cat: 'numeros',
+    cat: 'logica',
     tagline: 'Sin repetir en filas ni columnas, y cada jaula suma (o multiplica) su objetivo.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M3 20h17V3M20 20v17" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="5.5" y="11" font-size="7" fill="var(--accent)" font-weight="700">6+</text><text x="22.5" y="11" font-size="7" fill="currentColor" font-weight="700">2÷</text><text x="5.5" y="28" font-size="7" fill="currentColor" font-weight="700">12×</text></svg>',

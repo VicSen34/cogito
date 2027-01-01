@@ -164,28 +164,30 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .daily-icon { width: 54px; height: 54px; color: var(--ink); }
 .daily.done { background: linear-gradient(135deg, var(--ok-soft), var(--surface)); }
 .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
-.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.section-head .section-title { margin: 0; }
 .continue { margin-bottom: 26px; }
 .cont-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; }
 .cont-card { display: flex; align-items: center; gap: 10px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 10px; flex: none; scroll-snap-align: start; transition: border-color .15s; }
 .cont-card:hover { border-color: var(--accent); }
 .cont-card .card-icon { width: 34px; height: 34px; }
 .cont-card strong, .cont-card span { display: block; white-space: nowrap; }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-.chip:hover { color: var(--ink); }
-.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
-  transition: transform .15s, border-color .15s;
+.group { margin-bottom: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 6px 10px; cursor: pointer; transition: transform .15s, border-color .15s;
 }
-.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tile strong { font-size: 14px; line-height: 1.2; margin-top: 6px; }
+.tile .muted { font-size: 12px; }
+.tile.started::after { content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.modal.sheet { position: relative; text-align: left; padding: 22px; }
+.sheet-close { position: absolute; top: 12px; right: 12px; }
+.card { display: flex; flex-direction: column; gap: 16px; }
+.card-top > div:last-child { padding-right: 34px; }
+.modal .card h3 { margin: 0; font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .card-top { display: flex; align-items: flex-start; gap: 12px; }
 .card-icon { width: 44px; height: 44px; color: var(--ink); flex: none; }
-.card h3 { font-size: 18px; }
 .card-desc { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .card .seg { align-self: flex-start; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
@@ -194,7 +196,8 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .foot { text-align: center; margin-top: 36px; }
 .center { text-align: center; }
 @media (max-width: 520px) {
-  .cards { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile strong { font-size: 13px; }
   .daily { grid-template-columns: auto 1fr; padding: 16px; gap: 14px; }
   .daily .btn { grid-column: 1 / -1; }
   .daily-icon { width: 44px; height: 44px; }
@@ -359,9 +362,9 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .nono { --cs: 28px; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; user-select: none; }
 .colclues { display: grid; grid-template-columns: repeat(var(--w), var(--cs)); align-items: end; }
 .rowclues { display: grid; grid-template-rows: repeat(var(--h), var(--cs)); justify-items: end; }
-.cc, .rc { color: var(--ink); font-weight: 700; font-size: calc(var(--cs) * .46); font-variant-numeric: tabular-nums; border-radius: 6px; transition: opacity .15s; }
+.cc, .rc { color: var(--ink); font-weight: 700; font-size: max(9.5px, calc(var(--cs) * .46)); font-variant-numeric: tabular-nums; border-radius: 6px; transition: opacity .15s; }
 .cc { display: flex; flex-direction: column; align-items: center; padding: 4px 0; line-height: 1.25; }
-.rc { display: flex; align-items: center; gap: calc(var(--cs) * .28); padding: 0 8px; height: 100%; }
+.rc { display: flex; align-items: center; gap: calc(var(--cs) * .22); padding: 0 6px; height: 100%; }
 .cc.hover, .rc.hover { background: var(--accent-soft); }
 .cc.done, .rc.done { opacity: .3; }
 .nboard {
@@ -380,6 +383,13 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .ncell.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .ncell.x.hinted::before, .ncell.x.hinted::after { background: var(--ok); }
 .nboard.solved .ncell.x::before, .nboard.solved .ncell.x::after { opacity: 0; }
+:root { --nc1: #2f62d9; --nc3: #e0700f; --nc4: #1c1a25; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nc1: #6f9bff; --nc3: #ff9a45; --nc4: #ecebf3; } }
+:root[data-theme="dark"] { --nc1: #6f9bff; --nc3: #ff9a45; --nc4: #ecebf3; }
+.colour .v1, .swatch.v1 { --nc: var(--nc1); } .colour .v3, .swatch.v3 { --nc: var(--nc3); } .colour .v4, .swatch.v4 { --nc: var(--nc4); }
+.swatch.v1, .swatch.v3, .swatch.v4, .colour .ncell.f { background: var(--nc); }
+.colour .cc span, .colour .rc span { color: var(--nc); }
+.colour .ncell.f.hinted { background: var(--nc); box-shadow: inset 0 0 0 2px var(--ok); }
 .mosaic { --cs: 32px; display: grid; grid-template-columns: repeat(var(--w), var(--cs)); border: 2px solid var(--line-strong); border-radius: 4px; overflow: hidden; touch-action: none; user-select: none; }
 .zcell { width: var(--cs); height: var(--cs); display: grid; place-items: center; background: var(--surface-2); color: var(--ink); font-size: calc(var(--cs) * .52); font-weight: 700; box-shadow: inset 0 0 0 .5px var(--line); cursor: pointer; }
 .zcell.f { background: var(--ink); color: var(--bg); }
@@ -389,6 +399,11 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .zcell.ok { color: color-mix(in srgb, var(--ink) 32%, transparent); }
 .zcell.f.ok { color: color-mix(in srgb, var(--bg) 38%, transparent); }
 .zcell.over { color: var(--bad); }
+.zcell.lock { background: var(--surface); cursor: default; }
+.zcell.pool { background: var(--bad); }
+.tapa { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; line-height: 1; }
+.tapa.t2 { font-size: .8em; gap: .25em; }
+.tapa.t3, .tapa.t4 { font-size: .7em; width: 1.7em; gap: .1em .45em; }
 @media (hover: hover) { .zcell.zone { box-shadow: inset 0 0 0 1.5px var(--accent); } }
 .mosaic.solved .zcell { color: transparent; box-shadow: none; }
 .mosaic.solved .zcell::before { opacity: 0; }
@@ -1309,6 +1324,231 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+// ---- js/shadegrid.js ----
+// Shared by the "paint the cells" puzzles (Mosaico, Nurikabe, Tapa): the board, plus
+// the solver and wall generator for the two where the painted cells form one wall.
+// Grids: 1 painted, 0 empty, -1 unknown.
+(function (root) {
+  const LG = root.LG;
+
+  // ---------- Wall logic ----------
+  const squares = (n) => LG.range(n * n).filter((i) => i % n < n - 1 && i < n * (n - 1)).map((i) => [i, i + 1, i + n, i + n + 1]);
+
+  // Neighbour lists per size: the solver asks for them constantly.
+  const near = {};
+  const nbrsOf = (n) => near[n] || (near[n] = LG.range(n * n).map((i) => LG.nbrs(i, n)));
+
+  // Groups of orthogonally connected cells that satisfy `test`.
+  function groups(n, test) {
+    const seen = new Uint8Array(n * n), out = [], nb = nbrsOf(n);
+    for (let s = 0; s < n * n; s++) {
+      if (seen[s] || !test(s)) continue;
+      const g = [s];
+      seen[s] = 1;
+      for (let k = 0; k < g.length; k++) for (const j of nb[g[k]]) if (!seen[j] && test(j)) { seen[j] = 1; g.push(j); }
+      out.push(g);
+    }
+    return out;
+  }
+
+  // Rules take a grid, fill in forced cells and return true if they changed it,
+  // false if not, or null on a contradiction.
+  function wallRules(n) {
+    const sq = squares(n);
+    return [
+      function noPools(g) {
+        let moved = false;
+        for (const q of sq) {
+          let painted = 0, unk = -1, empty = false;
+          for (const i of q) { if (g[i] === 1) painted++; else if (g[i] < 0) unk = i; else empty = true; }
+          if (empty || painted < 3) continue;
+          if (painted === 4) return null;
+          g[unk] = 0;
+          moved = true;
+        }
+        return moved;
+      },
+      function oneWall(g) {
+        const gs = groups(n, (i) => g[i] !== 0), full = gs.filter((c) => c.some((i) => g[i] === 1));
+        if (full.length > 1) return null;
+        if (!full.length || gs.length === 1) return false;
+        for (const c of gs) if (c !== full[0]) c.forEach((i) => (g[i] = 0));
+        return true;
+      },
+    ];
+  }
+
+  // Applies the rules until nothing changes; with `probe` it also discards any value
+  // that leads straight to a contradiction. Returns false if the grid is impossible.
+  function deduce(g, rules, probe) {
+    for (;;) {
+      let moved = false;
+      for (const rule of rules) {
+        const r = rule(g);
+        if (r === null) return false;
+        if (r) moved = true;
+      }
+      if (moved) continue;
+      if (!probe) return true;
+      for (let i = 0; i < g.length; i++) {
+        if (g[i] >= 0) continue;
+        for (const v of [1, 0]) {
+          const h = g.slice();
+          h[i] = v;
+          if (deduce(h, rules, false)) continue;
+          g[i] = 1 - v;
+          if (!deduce(g, rules, false)) return false;
+          moved = true;
+          break;
+        }
+      }
+      if (!moved) return true;
+    }
+  }
+
+  // Opens random cells until no 2×2 block is fully painted, keeping the wall in one
+  // piece and every empty group within `max` cells. Returns null if it gets stuck.
+  function breakPools(g, n, rng, max) {
+    const sq = squares(n);
+    for (;;) {
+      const pools = sq.filter((q) => q.every((i) => g[i] === 1));
+      if (!pools.length) return g;
+      const fits = rng.shuffle([...new Set(pools.flat())]).filter((i) => {
+        g[i] = 0;
+        const ok = groups(n, (j) => g[j] === 1).length === 1 && groups(n, (j) => g[j] === 0).find((c) => c.includes(i)).length <= max;
+        g[i] = 1;
+        return ok;
+      });
+      if (!fits.length) return null;
+      // Growing an existing group most of the time gives more varied sizes.
+      const grow = fits.filter((i) => LG.nbrs(i, n).some((j) => g[j] === 0));
+      g[grow.length && rng.next() < 0.6 ? grow[0] : fits[0]] = 0;
+    }
+  }
+
+  // ---------- Board ----------
+  // spec: { n, solution, label(i), locked(i)?, zone(i)?, mark(st, set) }
+  // Player state: 0 unknown, 1 painted, 2 marked empty. `mark` decorates the cells
+  // through set(i, class, on) every time the board changes.
+  function board(host, ctx, { n, solution, label, locked = () => false, zone, mark }) {
+    const el = LG.el, N = n * n;
+    const st = new Int8Array(N);
+    const hinted = new Set();
+    let hist = [], done = false, mode = 'fill', stroke = null;
+    if (ctx.saved) { ctx.saved.st.forEach((v, i) => (st[i] = v)); (ctx.saved.h || []).forEach((i) => hinted.add(i)); }
+
+    const cells = LG.range(N).map((i) => el('div', { class: 'zcell' + (locked(i) ? ' lock' : ''), 'data-i': i }, label(i)));
+    const grid = el('div', { class: 'mosaic', style: `--w:${n}` }, cells);
+    const fillBtn = el('button', { class: 'seg-btn', onclick: () => setMode('fill') }, el('span', { class: 'swatch fill' }), 'Pintar');
+    const crossBtn = el('button', { class: 'seg-btn', onclick: () => setMode('cross') }, el('span', { class: 'swatch cross' }), 'Marcar vacía');
+    host.append(el('div', { class: 'nwrap' }, grid, el('div', { class: 'seg mode' }, fillBtn, crossBtn)));
+    function setMode(m) { mode = m; fillBtn.classList.toggle('on', m === 'fill'); crossBtn.classList.toggle('on', m === 'cross'); }
+    setMode('fill');
+
+    function fit() {
+      const w = Math.min(host.clientWidth || window.innerWidth - 32, 640) - 4, h = Math.max(window.innerHeight - 230, 260);
+      grid.style.setProperty('--cs', Math.max(18, Math.min(46, Math.floor(Math.min(w, h) / n))) + 'px');
+    }
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(host);
+
+    const set = (i, cls, on) => cells[i].classList.toggle(cls, !!on);
+    function render() {
+      for (let i = 0; i < N; i++) { set(i, 'f', st[i] === 1); set(i, 'x', st[i] === 2); set(i, 'hinted', hinted.has(i)); }
+      mark(st, set);
+      grid.classList.toggle('solved', done);
+    }
+    function checkWin() {
+      if (done || !solution.every((v, i) => (st[i] === 1) === (v === 1))) return;
+      done = true;
+      render();
+      ctx.onWin();
+    }
+    const wrongCells = () => LG.range(N).filter((i) => (st[i] === 1 && !solution[i]) || (st[i] === 2 && solution[i]));
+
+    // A stroke only changes cells that looked like the one it started on.
+    function paint(i) {
+      if (locked(i) || st[i] !== stroke.from) return;
+      stroke.changes.push([i, st[i]]);
+      st[i] = stroke.target;
+      render();
+    }
+    LG.dragCells(grid, '.zcell', {
+      w: n,
+      down(i, e) {
+        if (done) return false;
+        const m = e.button === 2 || mode === 'cross' ? 2 : 1;
+        stroke = { from: st[i], target: st[i] === m ? 0 : m, changes: [] };
+        paint(i);
+      },
+      move: paint,
+      up() {
+        if (stroke.changes.length) hist.push(stroke.changes);
+        stroke = null;
+        checkWin();
+      },
+    });
+
+    if (zone) {
+      // Outline the cells counted by the number under the mouse.
+      let hot = [];
+      const highlight = (next) => { hot.forEach((j) => set(j, 'zone', false)); hot = next; hot.forEach((j) => set(j, 'zone', true)); };
+      grid.addEventListener('pointerover', (e) => {
+        const c = e.target.closest('.zcell');
+        highlight((c && !done && zone(+c.dataset.i)) || []);
+      });
+      grid.addEventListener('pointerleave', () => highlight([]));
+    }
+
+    render();
+    return {
+      save: () => ({ st: Array.from(st), h: [...hinted] }),
+      undo() {
+        if (done) return;
+        const ch = hist.pop();
+        if (!ch) return;
+        for (const [i, v] of ch) st[i] = v;
+        render();
+      },
+      restart() { st.fill(0); hist = []; hinted.clear(); done = false; render(); },
+      check() {
+        const wrong = wrongCells();
+        LG.flash(wrong.map((i) => cells[i]), 'wrong');
+        return wrong.length;
+      },
+      hint() {
+        if (done) return false;
+        const wrong = wrongCells(), pool = wrong.length ? wrong : LG.range(N).filter((i) => solution[i] && st[i] !== 1);
+        if (!pool.length) return false;
+        const i = pool[Math.floor(Math.random() * pool.length)];
+        hist.push([[i, st[i]]]);
+        st[i] = solution[i] ? 1 : 2;
+        hinted.add(i);
+        render();
+        checkWin();
+        return true;
+      },
+      onKey(e) {
+        if (e.key === 'x' || e.key === 'X') { setMode(mode === 'fill' ? 'cross' : 'fill'); return true; }
+        return false;
+      },
+      destroy() { ro.disconnect(); },
+    };
+  }
+
+  // Marks 2×2 blocks that are fully painted.
+  function markPools(n) {
+    const sq = squares(n);
+    return (st, set, live) => {
+      const bad = new Set(live ? sq.filter((q) => q.every((i) => st[i] === 1)).flat() : []);
+      for (let i = 0; i < n * n; i++) set(i, 'pool', bad.has(i));
+    };
+  }
+
+  LG.shade = { nbrsOf, groups, squares, wallRules, deduce, breakPools, board, markPools };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 // ---- js/puzzles/sudoku.js ----
 (function (root) {
   const LG = root.LG;
@@ -1579,7 +1819,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'sudoku',
     name: 'Sudoku',
-    cat: 'numeros',
+    cat: 'logica',
     tagline: 'El clásico. Del 1 al 9 sin repetir en fila, columna ni caja.',
     difficulties: ['easy', 'medium', 'hard', 'expert', 'master'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.3 3v34M25.7 3v34M3 14.3h34M3 25.7h34" stroke="currentColor" stroke-width="1.2" opacity=".55"/><text x="8.6" y="12.4" font-size="8" text-anchor="middle" fill="currentColor" font-weight="700">5</text><text x="20" y="23.8" font-size="8" text-anchor="middle" fill="var(--accent)" font-weight="700">3</text><text x="31.4" y="35.2" font-size="8" text-anchor="middle" fill="currentColor" font-weight="700">8</text></svg>',
@@ -1797,7 +2037,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'palabra',
     name: 'Palabra',
-    cat: 'palabras',
+    cat: 'rapidos',
     tagline: 'Adivina la palabra oculta. Los colores te dicen qué letras están y dónde.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="2" y="13" width="11" height="14" rx="2.5" fill="#30a46c"/><rect x="14.5" y="13" width="11" height="14" rx="2.5" fill="#e2b714"/><rect x="27" y="13" width="11" height="14" rx="2.5" fill="currentColor" opacity=".25"/><text x="7.5" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">S</text><text x="20" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">O</text><text x="32.5" y="24" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif">L</text></svg>',
@@ -2054,7 +2294,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'minas',
     name: 'Minas',
-    cat: 'rapidos',
+    cat: 'logica',
     tagline: 'El buscaminas de siempre, pero sin tener que adivinar nunca.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 8×8', medium: 'Media 10×10', hard: 'Difícil 12×12', expert: 'Experto 14×14' },
@@ -2540,7 +2780,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'conecta',
     name: 'Conecta',
-    cat: 'caminos',
+    cat: 'rapidos',
     tagline: 'Une cada pareja de colores y llena todo el tablero sin cruzar caminos.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 5×5', medium: 'Media 6×6', hard: 'Difícil 8×8', expert: 'Experto 9×9' },
@@ -2805,6 +3045,17 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
     return out;
   };
 
+  // Blocks of a line as [length, value] pairs; a 2 is the player's ✕, so it counts as empty.
+  const blocks = (line) => {
+    const out = [];
+    line.forEach((v, p) => {
+      if (!v || v === 2) return;
+      if (p && line[p - 1] === v) out[out.length - 1][0]++;
+      else out.push([1, v]);
+    });
+    return out;
+  };
+
   // Given a clue and a partial line (-1 unknown, 0 empty, 1 filled), returns the
   // line with every cell that is forced in *all* valid placements filled in,
   // or null if no placement fits.
@@ -2902,18 +3153,26 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   }
 
   function create(host, ctx) {
-    const el = LG.el;
-    const { w, h, solution, rows, cols } = generate(ctx.difficulty, ctx.rng, !!ctx.saved && !ctx.saved.v);
+    const g = generate(ctx.difficulty, ctx.rng, !!ctx.saved && !ctx.saved.v);
+    const plain = (lines) => lines.map((l) => l.map((x) => [x, 1]));
+    return board(host, ctx, { ...g, rows: plain(g.rows), cols: plain(g.cols) }, [1]);
+  }
+
+  // The playable board, shared with Nonograma color. Clues are [length, value] pairs
+  // and `values` are the paintable cell values (more than one means colours).
+  function board(host, ctx, { w, h, solution, rows, cols }, values) {
+    const el = LG.el, colour = values.length > 1;
     const N = w * h;
-    const st = new Int8Array(N); // 0 empty, 1 filled, 2 crossed
-    let hist = [], done = false, mode = 'fill', drag = null;
+    const st = new Int8Array(N); // 0 empty, 2 crossed, anything else a painted value
+    let hist = [], done = false, mode = 1, drag = null;
     const hinted = new Set();
     if (ctx.saved) { ctx.saved.st.forEach((v, i) => (st[i] = v)); (ctx.saved.h || []).forEach((i) => hinted.add(i)); }
     const maxR = Math.max(...rows.map((r) => Math.max(r.length, 1)));
     const maxC = Math.max(...cols.map((c) => Math.max(c.length, 1)));
 
-    const colClue = cols.map((c) => el('div', { class: 'cc' }, (c.length ? c : [0]).map((x) => el('span', null, x))));
-    const rowClue = rows.map((r) => el('div', { class: 'rc' }, (r.length ? r : [0]).map((x) => el('span', null, x))));
+    const clueOf = (c) => (c.length ? c : [[0, 0]]).map(([x, v]) => el('span', { class: 'v' + v }, x));
+    const colClue = cols.map((c) => el('div', { class: 'cc' }, clueOf(c)));
+    const rowClue = rows.map((r) => el('div', { class: 'rc' }, clueOf(r)));
     const board = el('div', { class: 'nboard', style: `--w:${w}` });
     const cells = LG.range(N).map((i) => {
       const r = Math.floor(i / w), c = i % w;
@@ -2924,18 +3183,21 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
       board.append(cell);
       return cell;
     });
-    const nono = el('div', { class: 'nono' },
+    const nono = el('div', { class: 'nono' + (colour ? ' colour' : '') },
       el('div', { class: 'corner' }),
       el('div', { class: 'colclues', style: `--w:${w}` }, colClue),
       el('div', { class: 'rowclues', style: `--h:${h}` }, rowClue),
       board);
-    const fillBtn = el('button', { class: 'seg-btn', onclick: () => setMode('fill') }, el('span', { class: 'swatch fill' }), 'Rellenar');
-    const crossBtn = el('button', { class: 'seg-btn', onclick: () => setMode('cross') }, el('span', { class: 'swatch cross' }), 'Marcar vacía');
-    const wrap = el('div', { class: 'nwrap' }, nono, el('div', { class: 'seg mode' }, fillBtn, crossBtn));
+    const modes = [...values, 2];
+    const NAMES = { 1: 'Azul', 3: 'Naranja', 4: 'Tinta' };
+    const modeBtns = modes.map((m) => el('button', { class: 'seg-btn', onclick: () => setMode(m) },
+      el('span', { class: 'swatch ' + (m === 2 ? 'cross' : colour ? 'v' + m : 'fill') }),
+      m === 2 ? (colour ? 'Vacía' : 'Marcar vacía') : colour ? NAMES[m] : 'Rellenar'));
+    const wrap = el('div', { class: 'nwrap' }, nono, el('div', { class: 'seg mode' }, modeBtns));
     host.append(wrap);
 
-    function setMode(m) { mode = m; fillBtn.classList.toggle('on', m === 'fill'); crossBtn.classList.toggle('on', m === 'cross'); }
-    setMode('fill');
+    function setMode(m) { mode = m; modeBtns.forEach((b, k) => b.classList.toggle('on', modes[k] === m)); }
+    setMode(1);
 
     function fit() {
       const availW = Math.min(host.clientWidth || window.innerWidth - 32, 760);
@@ -2950,11 +3212,14 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
     const row = (i) => Math.floor(i / w), col = (i) => i % w;
     const lineDone = (isRow, k) => {
       const vals = isRow ? LG.range(w).map((c) => st[k * w + c]) : LG.range(h).map((r) => st[r * w + k]);
-      const clue = isRow ? rows[k] : cols[k], got = runs(vals);
-      return got.length === clue.length && got.every((x, j) => x === clue[j]);
+      const clue = isRow ? rows[k] : cols[k], got = blocks(vals);
+      return got.length === clue.length && got.every(([x, v], j) => x === clue[j][0] && v === clue[j][1]);
     };
+    const isPaint = (v) => v !== 0 && v !== 2;
+    const wrongCells = () => LG.range(N).filter((i) => (isPaint(st[i]) && st[i] !== solution[i]) || (st[i] === 2 && solution[i]));
     function renderCell(i) {
-      cells[i].classList.toggle('f', st[i] === 1);
+      cells[i].classList.toggle('f', isPaint(st[i]));
+      values.forEach((v) => cells[i].classList.toggle('v' + v, st[i] === v));
       cells[i].classList.toggle('x', st[i] === 2);
       cells[i].classList.toggle('hinted', hinted.has(i));
     }
@@ -2991,9 +3256,9 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
       if (i < 0 || done) return;
       e.preventDefault();
       board.setPointerCapture(e.pointerId);
-      const cross = e.button === 2 || mode === 'cross';
+      const val = e.button === 2 ? 2 : mode;
       const cur = st[i];
-      drag = { target: cross ? (cur === 2 ? 0 : 2) : cur === 1 ? 0 : 1, from: cur, start: i, last: i, axis: null, changes: [] };
+      drag = { target: cur === val ? 0 : val, from: cur, start: i, last: i, axis: null, changes: [] };
       paint(i);
       renderClues();
     });
@@ -3047,26 +3312,26 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
       },
       restart() { st.fill(0); hist = []; hinted.clear(); done = false; renderAll(); },
       check() {
-        const wrong = LG.range(N).filter((i) => (st[i] === 1 && !solution[i]) || (st[i] === 2 && solution[i]));
+        const wrong = wrongCells();
         LG.flash(wrong.map((i) => cells[i]), 'wrong');
         return wrong.length;
       },
       hint() {
         if (done) return false;
-        const wrong = LG.range(N).filter((i) => (st[i] === 1 && !solution[i]) || (st[i] === 2 && solution[i]));
-        const missing = LG.range(N).filter((i) => solution[i] && st[i] !== 1);
+        const wrong = wrongCells();
+        const missing = LG.range(N).filter((i) => solution[i] && st[i] !== solution[i]);
         const pool = wrong.length ? wrong : missing;
         if (!pool.length) return false;
         const i = pool[Math.floor(Math.random() * pool.length)];
         hist.push([[i, st[i]]]);
-        st[i] = solution[i] ? 1 : 2;
+        st[i] = solution[i] || 2;
         hinted.add(i);
         renderAll();
         checkWin();
         return true;
       },
       onKey(e) {
-        if (e.key === 'x' || e.key === 'X') { setMode(mode === 'fill' ? 'cross' : 'fill'); return true; }
+        if (e.key === 'x' || e.key === 'X') { setMode(modes[(modes.indexOf(mode) + 1) % modes.length]); return true; }
         return false;
       },
       destroy() { ro.disconnect(); },
@@ -3076,7 +3341,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'nonogram',
     name: 'Nonograma',
-    cat: 'logica',
+    cat: 'pintar',
     tagline: 'Las pistas numéricas esconden un dibujo. Deduce qué casillas se pintan.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><g fill="currentColor"><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="21" y="4" width="6" height="6" rx="1"/><rect x="14" y="11" width="6" height="6" rx="1"/><rect x="28" y="11" width="6" height="6" rx="1"/><rect x="21" y="18" width="6" height="6" rx="1" fill="var(--accent)"/><rect x="28" y="18" width="6" height="6" rx="1"/><rect x="14" y="25" width="6" height="6" rx="1"/><rect x="21" y="25" width="6" height="6" rx="1"/><rect x="28" y="25" width="6" height="6" rx="1"/></g><g font-size="6" fill="currentColor" opacity=".7" font-weight="700"><text x="5" y="9.5">2</text><text x="3" y="16.5">1 1</text><text x="5" y="23.5">2</text><text x="5" y="30.5">3</text></g></svg>',
@@ -3093,7 +3358,104 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
     generate,
     create,
   });
-  LG.nonogram = { solveLine, lineSolvable, generate };
+  LG.nonogram = { solveLine, lineSolvable, generate, blocks, board };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// ---- js/puzzles/nonocolor.js ----
+// Nonograma de colores: like a nonogram, but every block has a colour, and blocks of
+// different colours may touch. Cell values: 0 empty, 1, 3 and 4 the colours (2 is the
+// player's ✕ on the shared board in nonogram.js).
+(function (root) {
+  const LG = root.LG;
+  const VALUES = [1, 3, 4];
+  const SPEC = { easy: [5, 2], medium: [10, 3], hard: [15, 3], expert: [20, 3] }; // size, colours
+
+  // `line` holds a bitmask of the values each cell may still take. Returns it reduced
+  // to the values seen in some valid placement of the blocks, or null if none fits.
+  function solveLine(clue, line) {
+    const n = line.length, k = clue.length, memo = new Map(), out = new Array(n).fill(0);
+    const fits = (pos, b) => {
+      if (pos + clue[b][0] > n) return false;
+      for (let p = pos; p < pos + clue[b][0]; p++) if (!(line[p] >> clue[b][1] & 1)) return false;
+      const gap = pos + clue[b][0];
+      return !(b + 1 < k && clue[b + 1][1] === clue[b][1]) || (gap < n && (line[gap] & 1) === 1);
+    };
+    const after = (pos, b) => pos + clue[b][0] + (b + 1 < k && clue[b + 1][1] === clue[b][1] ? 1 : 0);
+    // Can blocks b.. be placed from pos on? Records every cell value used on the way.
+    const walk = (pos, b) => {
+      if (pos === n) return b === k;
+      const key = pos * (k + 1) + b;
+      if (memo.has(key)) return memo.get(key);
+      let ok = false;
+      if (line[pos] & 1 && walk(pos + 1, b)) { out[pos] |= 1; ok = true; }
+      if (b < k && fits(pos, b) && walk(after(pos, b), b + 1)) {
+        const end = pos + clue[b][0];
+        for (let p = pos; p < end; p++) out[p] |= 1 << clue[b][1];
+        if (after(pos, b) > end) out[end] |= 1;
+        ok = true;
+      }
+      memo.set(key, ok);
+      return ok;
+    };
+    return walk(0, 0) ? out : null;
+  }
+
+  // Pure line-by-line deduction: true when it settles every cell, so the solution is unique.
+  function lineSolvable(rows, cols, w, h) {
+    const any = [...rows, ...cols].flat().reduce((m, [, v]) => m | (1 << v), 1);
+    const g = new Array(w * h).fill(any);
+    for (let moved = true; moved;) {
+      moved = false;
+      for (let k = 0; k < h + w; k++) {
+        const idx = k < h ? LG.range(w).map((c) => k * w + c) : LG.range(h).map((r) => r * w + k - h);
+        const res = solveLine(k < h ? rows[k] : cols[k - h], idx.map((i) => g[i]));
+        if (!res) return false;
+        idx.forEach((i, p) => { if (g[i] !== res[p]) { g[i] = res[p]; moved = true; } });
+      }
+    }
+    return g.every((m) => (m & (m - 1)) === 0);
+  }
+
+  function generate(difficulty, rng) {
+    const [size, colours] = SPEC[difficulty], w = size, h = size;
+    for (let attempt = 0; ; attempt++) {
+      // Each colour owns the cells nearest to its points, so colours form patches.
+      const spots = LG.range(size + 1).map((i) => [rng.next() * h, rng.next() * w, VALUES[i % colours]]);
+      const fill = 0.62 + Math.min(attempt, 60) * 0.002;
+      const solution = LG.range(w * h).map((i) => {
+        const y = Math.floor(i / w) + 0.5, x = (i % w) + 0.5;
+        const near = spots.reduce((a, s) => { const d = (s[0] - y) ** 2 + (s[1] - x) ** 2; return d < a[0] ? [d, s[2]] : a; }, [Infinity, 0]);
+        return rng.next() < fill ? near[1] : 0;
+      });
+      if (!VALUES.slice(0, colours).every((v) => solution.includes(v))) continue;
+      const rows = LG.range(h).map((r) => LG.nonogram.blocks(LG.range(w).map((c) => solution[r * w + c])));
+      const cols = LG.range(w).map((c) => LG.nonogram.blocks(LG.range(h).map((r) => solution[r * w + c])));
+      if (lineSolvable(rows, cols, w, h)) return { w, h, solution, rows, cols };
+    }
+  }
+
+  LG.register({
+    id: 'nonocolor',
+    name: 'Nonograma color',
+    cat: 'pintar',
+    tagline: 'El nonograma de siempre, ahora con bloques de varios colores.',
+    difficulties: ['easy', 'medium', 'hard', 'expert'],
+    labels: { easy: 'Fácil 5×5', medium: 'Media 10×10', hard: 'Difícil 15×15', expert: 'Experto 20×20' },
+    icon: '<svg viewBox="0 0 40 40"><rect x="14" y="4" width="6" height="6" rx="1" fill="var(--nc1)"/><rect x="21" y="4" width="6" height="6" rx="1" fill="var(--nc1)"/><rect x="14" y="11" width="6" height="6" rx="1" fill="var(--nc1)"/><rect x="28" y="11" width="6" height="6" rx="1" fill="var(--nc3)"/><rect x="21" y="18" width="6" height="6" rx="1" fill="var(--nc3)"/><rect x="28" y="18" width="6" height="6" rx="1" fill="var(--nc3)"/><rect x="14" y="25" width="6" height="6" rx="1" fill="var(--nc4)"/><rect x="21" y="25" width="6" height="6" rx="1" fill="var(--nc4)"/><rect x="28" y="25" width="6" height="6" rx="1" fill="var(--nc3)"/><g font-size="6" font-weight="700"><text x="6" y="9.5" fill="var(--nc1)">2</text><text x="3" y="16.5" fill="var(--nc1)">1</text><text x="8" y="16.5" fill="var(--nc3)">1</text><text x="6" y="23.5" fill="var(--nc3)">2</text><text x="3" y="30.5" fill="var(--nc4)">2</text><text x="8" y="30.5" fill="var(--nc3)">1</text></g></svg>',
+    rules: [
+      'Los números de cada fila y columna indican, en orden, la longitud y el color de los bloques de esa línea.',
+      'Entre dos bloques del mismo color hay al menos una casilla vacía. Si son de colores distintos, pueden ir pegados.',
+      'Todos se resuelven línea a línea, solo con lógica: nunca hace falta adivinar.',
+    ],
+    controls: [
+      'Elige un color bajo el tablero y toca o arrastra para pintar. Clic derecho (o ✕ Vacía) marca una casilla vacía.',
+      'La tecla X pasa al siguiente color.',
+      'Una pista se atenúa cuando su línea ya cuadra.',
+    ],
+    generate,
+    create: (host, ctx) => LG.nonogram.board(host, ctx, generate(ctx.difficulty, ctx.rng), VALUES.slice(0, SPEC[ctx.difficulty][1])),
+  });
+  LG.nonocolor = { generate, solveLine, lineSolvable };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // ---- js/puzzles/mosaico.js ----
@@ -3172,128 +3534,27 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   }
 
   function create(host, ctx) {
-    const el = LG.el;
     const { n, solution, clue } = generate(ctx.difficulty, ctx.rng);
-    const N = n * n, zones = LG.range(N).map((i) => zone(i, n));
-    const st = new Int8Array(N); // 0 unknown, 1 painted, 2 empty
-    const hinted = new Set();
-    let hist = [], done = false, mode = 'fill', stroke = null;
-    if (ctx.saved) { ctx.saved.st.forEach((v, i) => (st[i] = v)); (ctx.saved.h || []).forEach((i) => hinted.add(i)); }
-
-    const cells = LG.range(N).map((i) => el('div', { class: 'zcell', 'data-i': i }, clue[i] >= 0 ? clue[i] : null));
-    const board = el('div', { class: 'mosaic', style: `--w:${n}` }, cells);
-    const fillBtn = el('button', { class: 'seg-btn', onclick: () => setMode('fill') }, el('span', { class: 'swatch fill' }), 'Pintar');
-    const crossBtn = el('button', { class: 'seg-btn', onclick: () => setMode('cross') }, el('span', { class: 'swatch cross' }), 'Marcar vacía');
-    host.append(el('div', { class: 'nwrap' }, board, el('div', { class: 'seg mode' }, fillBtn, crossBtn)));
-    function setMode(m) { mode = m; fillBtn.classList.toggle('on', m === 'fill'); crossBtn.classList.toggle('on', m === 'cross'); }
-    setMode('fill');
-
-    function fit() {
-      const w = Math.min(host.clientWidth || window.innerWidth - 32, 640) - 4, h = Math.max(window.innerHeight - 230, 260);
-      board.style.setProperty('--cs', Math.max(18, Math.min(46, Math.floor(Math.min(w, h) / n))) + 'px');
-    }
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(host);
-
-    function render() {
-      for (let i = 0; i < N; i++) {
-        const c = cells[i].classList;
-        c.toggle('f', st[i] === 1);
-        c.toggle('x', st[i] === 2);
-        c.toggle('hinted', hinted.has(i));
-        if (clue[i] < 0) continue;
-        const f = zones[i].filter((j) => st[j] === 1).length, u = zones[i].filter((j) => st[j] === 0).length;
-        c.toggle('ok', f === clue[i] && !u);
-        c.toggle('over', ctx.live && (f > clue[i] || f + u < clue[i]));
-      }
-      board.classList.toggle('solved', done);
-    }
-    function checkWin() {
-      if (done || !solution.every((v, i) => (st[i] === 1) === (v === 1))) return;
-      done = true;
-      render();
-      ctx.onWin();
-    }
-    const wrongCells = () => LG.range(N).filter((i) => (st[i] === 1 && !solution[i]) || (st[i] === 2 && solution[i]));
-
-    // A stroke only changes cells that looked like the one it started on.
-    function paint(i) {
-      if (st[i] !== stroke.from || stroke.from === stroke.target) return;
-      stroke.changes.push([i, st[i]]);
-      st[i] = stroke.target;
-      render();
-    }
-    LG.dragCells(board, '.zcell', {
-      w: n,
-      down(i, e) {
-        if (done) return false;
-        const mark = e.button === 2 || mode === 'cross' ? 2 : 1;
-        stroke = { from: st[i], target: st[i] === mark ? 0 : mark, changes: [] };
-        paint(i);
-      },
-      move: paint,
-      up() {
-        if (stroke.changes.length) hist.push(stroke.changes);
-        stroke = null;
-        checkWin();
+    const zones = clue.map((c, i) => zone(i, n));
+    return LG.shade.board(host, ctx, {
+      n, solution,
+      label: (i) => (clue[i] >= 0 ? clue[i] : null),
+      zone: (i) => clue[i] >= 0 && zones[i],
+      mark(st, set) {
+        clue.forEach((c, i) => {
+          if (c < 0) return;
+          const f = zones[i].filter((j) => st[j] === 1).length, u = zones[i].filter((j) => st[j] === 0).length;
+          set(i, 'ok', f === c && !u);
+          set(i, 'over', ctx.live && (f > c || f + u < c));
+        });
       },
     });
-
-    // Outline the 3×3 block of the number under the mouse.
-    let hot = -1;
-    function highlight(i) {
-      if (i === hot) return;
-      if (hot >= 0) zones[hot].forEach((j) => cells[j].classList.remove('zone'));
-      hot = i;
-      if (i >= 0) zones[i].forEach((j) => cells[j].classList.add('zone'));
-    }
-    board.addEventListener('pointerover', (e) => {
-      const c = e.target.closest('.zcell'), i = c ? +c.dataset.i : -1;
-      highlight(i >= 0 && clue[i] >= 0 && !done ? i : -1);
-    });
-    board.addEventListener('pointerleave', () => highlight(-1));
-
-    render();
-    return {
-      save: () => ({ st: Array.from(st), h: [...hinted] }),
-      undo() {
-        if (done) return;
-        const ch = hist.pop();
-        if (!ch) return;
-        for (const [i, v] of ch) st[i] = v;
-        render();
-      },
-      restart() { st.fill(0); hist = []; hinted.clear(); done = false; render(); },
-      check() {
-        const wrong = wrongCells();
-        LG.flash(wrong.map((i) => cells[i]), 'wrong');
-        return wrong.length;
-      },
-      hint() {
-        if (done) return false;
-        const wrong = wrongCells(), pool = wrong.length ? wrong : LG.range(N).filter((i) => solution[i] && st[i] !== 1);
-        if (!pool.length) return false;
-        const i = pool[Math.floor(Math.random() * pool.length)];
-        hist.push([[i, st[i]]]);
-        st[i] = solution[i] ? 1 : 2;
-        hinted.add(i);
-        render();
-        checkWin();
-        return true;
-      },
-      onKey(e) {
-        if (e.key === 'x' || e.key === 'X') { setMode(mode === 'fill' ? 'cross' : 'fill'); return true; }
-        return false;
-      },
-      destroy() { ro.disconnect(); },
-    };
   }
 
   LG.register({
     id: 'mosaico',
     name: 'Mosaico',
-    cat: 'logica',
+    cat: 'pintar',
     tagline: 'Mitad nonograma, mitad buscaminas: pinta las casillas que cuentan los números.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 6×6', medium: 'Media 10×10', hard: 'Difícil 12×12', expert: 'Experto 15×15' },
@@ -3312,6 +3573,284 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
     create,
   });
   LG.mosaico = { generate, solve, zone };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// ---- js/puzzles/nurikabe.js ----
+// Nurikabe: each number is an island of that many cells; the rest is one connected sea.
+(function (root) {
+  const LG = root.LG, S = LG.shade;
+  const SPEC = { easy: [5, 4], medium: [7, 6], hard: [8, 7], expert: [9, 8] }; // size, largest island
+
+  // clue: cell -> island size (0 when there is no number)
+  function islandRule(n, clue) {
+    const nb = S.nbrsOf(n);
+    return function islands(g) {
+      let moved = false;
+      const N = n * n, owner = new Int16Array(N).fill(-1), full = [];
+      for (const c of S.groups(n, (i) => g[i] === 0)) {
+        const nums = c.filter((i) => clue[i]);
+        if (nums.length > 1) return null;
+        if (!nums.length) continue;
+        if (c.length > clue[nums[0]]) return null;
+        c.forEach((i) => (owner[i] = nums[0]));
+        full.push(c);
+      }
+      // Cells that touch two different islands, or one that is already complete, are sea.
+      const touch = (i, except) => nb[i].some((j) => owner[j] >= 0 && owner[j] !== except);
+      for (const c of full) {
+        const id = owner[c[0]], complete = c.length === clue[id];
+        for (const i of c) for (const j of nb[i]) {
+          if (g[j] < 0 && (complete || touch(j, id))) { g[j] = 1; moved = true; }
+        }
+      }
+      // How far can each island still grow?
+      const reach = new Uint8Array(N);
+      for (const c of full) {
+        const id = owner[c[0]], seen = new Set(c);
+        let edge = c;
+        for (let d = clue[id] - c.length; d > 0 && edge.length; d--) {
+          const next = [];
+          for (const i of edge) for (const j of nb[i]) {
+            if (seen.has(j) || g[j] === 1 || owner[j] >= 0 || touch(j, id)) continue;
+            seen.add(j);
+            next.push(j);
+          }
+          edge = next;
+        }
+        if (seen.size < clue[id]) return null;
+        for (const i of seen) {
+          reach[i] = 1;
+          if (seen.size === clue[id] && g[i] < 0) { g[i] = 0; moved = true; }
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        if (reach[i] || g[i] === 1) continue;
+        if (g[i] === 0) return null;
+        g[i] = 1;
+        moved = true;
+      }
+      return moved;
+    };
+  }
+
+  // Returns the grid with everything that logic can settle, or null if impossible.
+  function solve(n, clue) {
+    const g = new Int8Array(n * n).fill(-1);
+    clue.forEach((c, i) => c && (g[i] = 0));
+    return S.deduce(g, [islandRule(n, clue), ...S.wallRules(n)], true) ? Array.from(g) : null;
+  }
+
+  function generate(difficulty, rng) {
+    const [n, max] = SPEC[difficulty], N = n * n;
+    // One number per island; islands that did not change keep theirs.
+    const number = (sol, prev, anew) => {
+      const clue = new Array(N).fill(0);
+      for (const c of S.groups(n, (i) => sol[i] === 0)) {
+        const old = prev ? c.filter((i) => prev[i] === c.length) : [];
+        clue[old.length === 1 && !c.includes(anew) ? old[0] : rng.pick(c)] = c.length;
+      }
+      return clue;
+    };
+    const unsolved = (clue) => LG.range(N).filter(((g) => (i) => g[i] < 0)(solve(n, clue)));
+    for (;;) {
+      let sol = S.breakPools(new Array(N).fill(1), n, rng, max);
+      if (!sol) continue;
+      let clue = number(sol), open = unsolved(clue);
+      // Rework the ambiguous areas until logic alone solves the whole board.
+      for (let k = 0; k < 150 && open.length; k++) {
+        const at = rng.pick(open);
+        let next = sol, anew = -1;
+        const near = S.groups(n, (i) => sol[i] === 0).filter((c) => c.some((i) => i === at || LG.nbrs(i, n).includes(at)));
+        if (!near.length) { open = open.filter((i) => i !== at); continue; }
+        const isle = rng.pick(near);
+        if (rng.next() < 0.35) anew = isle[0];
+        else {
+          next = sol.slice();
+          isle.forEach((i) => (next[i] = 1));
+          next = S.breakPools(next, n, rng, max);
+          if (!next) continue;
+        }
+        const c2 = number(next, clue, anew), o2 = unsolved(c2);
+        if (o2.length <= open.length) { sol = next; clue = c2; open = o2; }
+      }
+      if (!unsolved(clue).length) return { n, solution: sol, clue };
+    }
+  }
+
+  function create(host, ctx) {
+    const { n, solution, clue } = generate(ctx.difficulty, ctx.rng);
+    const pools = S.markPools(n);
+    return S.board(host, ctx, {
+      n, solution,
+      label: (i) => clue[i] || null,
+      locked: (i) => clue[i] > 0,
+      mark(st, set) {
+        pools(st, set, ctx.live);
+        const isle = (test) => {
+          const size = {};
+          for (const c of S.groups(n, test)) { const k = c.filter((i) => clue[i]); k.forEach((i) => (size[i] = k.length > 1 ? Infinity : c.length)); }
+          return size;
+        };
+        const sure = isle((i) => st[i] === 2 || clue[i]), room = isle((i) => st[i] !== 1);
+        clue.forEach((c, i) => {
+          if (!c) return;
+          set(i, 'ok', room[i] === c);
+          set(i, 'over', ctx.live && (sure[i] > c || room[i] < c));
+        });
+      },
+    });
+  }
+
+  LG.register({
+    id: 'nurikabe',
+    name: 'Nurikabe',
+    cat: 'pintar',
+    tagline: 'Pinta el mar y deja islas del tamaño que marca cada número.',
+    difficulties: ['easy', 'medium', 'hard', 'expert'],
+    labels: { easy: 'Fácil 5×5', medium: 'Media 7×7', hard: 'Difícil 8×8', expert: 'Experto 9×9' },
+    icon: '<svg viewBox="0 0 40 40"><g fill="currentColor"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="15" y="4" width="10" height="10" rx="1.5"/><rect x="26" y="4" width="10" height="10" rx="1.5"/><rect x="4" y="15" width="10" height="10" rx="1.5"/><rect x="4" y="26" width="10" height="10" rx="1.5"/><rect x="15" y="26" width="10" height="10" rx="1.5"/></g><path d="M16.5 15h18A1.5 1.5 0 0 1 36 16.5v18a1.5 1.5 0 0 1-1.5 1.5h-7a1.5 1.5 0 0 1-1.5-1.5V25h-9.5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 16.5 15z" fill="var(--accent)"/><text x="20.5" y="23" font-size="8.5" text-anchor="middle" font-weight="800" fill="var(--accent-ink)">3</text></svg>',
+    rules: [
+      'Cada número pertenece a una isla blanca con exactamente ese número de casillas, contando la suya.',
+      'Cada isla tiene un solo número, y dos islas nunca se tocan por un lado (en diagonal sí pueden).',
+      'Todo lo que pintas es mar: debe quedar conectado en una sola pieza y sin bloques pintados de 2×2.',
+      'La solución es única y se llega a ella con lógica.',
+    ],
+    controls: [
+      'Toca o arrastra para pintar mar. Clic derecho (o el modo «Marcar vacía») marca una casilla como isla.',
+      'La tecla X cambia de modo; en el móvil usa el selector bajo el tablero.',
+      'Empieza por los 1 (todo su alrededor es mar) y por las casillas que separan dos números cercanos.',
+    ],
+    generate,
+    create,
+  });
+  LG.nurikabe = { generate, solve };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// ---- js/puzzles/tapa.js ----
+// Tapa: the numbers in a cell are the lengths of the painted runs around it.
+(function (root) {
+  const LG = root.LG, S = LG.shade;
+  // size, share of cells that keep their clue (at least), may try a cell and discard it
+  const SPEC = { easy: [5, 0.24, false], medium: [7, 0.2, false], hard: [8, 0, true], expert: [10, 0, true] };
+  const RING = [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1]];
+
+  // Clue for each of the 256 ways to paint the 8 cells around one, as a sorted string.
+  const RUNS = LG.range(256).map((m) => {
+    if (m === 255) return '8';
+    const out = [];
+    for (let k = 0; k < 8; k++) {
+      if (!(m >> k & 1) || (m >> ((k + 7) % 8) & 1)) continue;
+      let len = 1;
+      while (m >> ((k + len) % 8) & 1) len++;
+      out.push(len);
+    }
+    return out.sort().join('') || '0';
+  });
+  // The 8 cells around i in order, -1 outside the board.
+  const ring = (i, n) => RING.map(([y, x]) => {
+    const r = Math.floor(i / n) + y, c = (i % n) + x;
+    return r < 0 || c < 0 || r >= n || c >= n ? -1 : r * n + c;
+  });
+  // Ways to paint the ring that match the clue and what is already known.
+  const options = (clue, cells, val) => LG.range(256).filter((m) => RUNS[m] === clue && cells.every((j, k) => {
+    const v = j < 0 ? 0 : val(j);
+    return v < 0 || v === (m >> k & 1);
+  }));
+
+  function clueRule(n, clue) {
+    const list = LG.range(n * n).filter((i) => clue[i] != null).map((i) => {
+      const cells = ring(i, n);
+      return { cells, masks: options(clue[i], cells, () => -1) };
+    });
+    return function clues(g) {
+      let moved = false;
+      for (const { cells, masks } of list) {
+        let must = 255, may = 0;
+        for (const m of masks) {
+          let ok = true;
+          for (let k = 0; k < 8 && ok; k++) { const v = cells[k] < 0 ? 0 : g[cells[k]]; ok = v < 0 || v === (m >> k & 1); }
+          if (ok) { must &= m; may |= m; }
+        }
+        if (must & ~may) return null; // no option left
+        for (let k = 0; k < 8; k++) {
+          const j = cells[k];
+          if (j < 0 || g[j] >= 0) continue;
+          if (must >> k & 1) { g[j] = 1; moved = true; } else if (!(may >> k & 1)) { g[j] = 0; moved = true; }
+        }
+      }
+      return moved;
+    };
+  }
+
+  // Returns the full grid, or null if logic cannot settle every cell.
+  function solve(n, clue, probe) {
+    const g = new Int8Array(n * n).fill(-1);
+    clue.forEach((c, i) => c != null && (g[i] = 0));
+    return S.deduce(g, [clueRule(n, clue), ...S.wallRules(n)], probe) && !g.includes(-1) ? Array.from(g) : null;
+  }
+
+  function generate(difficulty, rng) {
+    const [n, keep, probe] = SPEC[difficulty], N = n * n;
+    for (;;) {
+      const solution = S.breakPools(new Array(N).fill(1), n, rng, N);
+      if (!solution) continue;
+      const clue = solution.map((v, i) => (v ? null : RUNS[ring(i, n).reduce((m, j, k) => m | (j >= 0 && solution[j] ? 1 << k : 0), 0)]));
+      if (!solve(n, clue, probe)) continue;
+      let left = clue.filter((c) => c != null).length;
+      for (const i of rng.shuffle(LG.range(N).filter((j) => clue[j] != null))) {
+        if (left <= keep * N) break;
+        const c = clue[i];
+        clue[i] = null;
+        if (solve(n, clue, probe)) left--; else clue[i] = c;
+      }
+      return { n, solution, clue };
+    }
+  }
+
+  function create(host, ctx) {
+    const { n, solution, clue } = generate(ctx.difficulty, ctx.rng);
+    const pools = S.markPools(n), rings = clue.map((c, i) => (c == null ? null : ring(i, n)));
+    return S.board(host, ctx, {
+      n, solution,
+      label: (i) => (clue[i] == null ? null : LG.el('span', { class: 'tapa t' + clue[i].length }, [...clue[i]].map((d) => LG.el('b', null, d)))),
+      locked: (i) => clue[i] != null,
+      zone: (i) => rings[i] && rings[i].filter((j) => j >= 0),
+      mark(st, set) {
+        pools(st, set, ctx.live);
+        clue.forEach((c, i) => {
+          if (c == null) return;
+          const known = (j) => (st[j] === 1 ? 1 : st[j] === 2 || clue[j] != null ? 0 : -1);
+          const now = RUNS[rings[i].reduce((m, j, k) => m | (j >= 0 && st[j] === 1 ? 1 << k : 0), 0)];
+          set(i, 'ok', now === c);
+          set(i, 'over', ctx.live && !options(c, rings[i], known).length);
+        });
+      },
+    });
+  }
+
+  LG.register({
+    id: 'tapa',
+    name: 'Tapa',
+    cat: 'pintar',
+    tagline: 'Pinta un muro continuo guiándote por los bloques que rodean cada pista.',
+    difficulties: ['easy', 'medium', 'hard', 'expert'],
+    labels: { easy: 'Fácil 5×5', medium: 'Media 7×7', hard: 'Difícil 8×8', expert: 'Experto 10×10' },
+    icon: '<svg viewBox="0 0 40 40"><g fill="currentColor"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="15" y="4" width="10" height="10" rx="1.5"/><rect x="26" y="4" width="10" height="10" rx="1.5"/><rect x="26" y="15" width="10" height="10" rx="1.5" opacity=".18"/><rect x="4" y="15" width="10" height="10" rx="1.5" opacity=".18"/><rect x="4" y="26" width="10" height="10" rx="1.5" opacity=".18"/><rect x="15" y="26" width="10" height="10" rx="1.5"/><rect x="26" y="26" width="10" height="10" rx="1.5" opacity=".18"/></g><rect x="15" y="15" width="10" height="10" rx="1.5" fill="var(--accent)"/><text x="20" y="22.6" font-size="7" text-anchor="middle" font-weight="800" fill="var(--accent-ink)">1 3</text></svg>',
+    rules: [
+      'Los números de una casilla son las longitudes de los bloques pintados seguidos entre las 8 casillas que la rodean.',
+      'Si hay varios números, entre bloque y bloque queda al menos una casilla sin pintar. El orden no importa.',
+      'Las casillas con números no se pintan. Un 0 significa que no hay nada pintado alrededor.',
+      'Todo lo pintado forma un solo muro conectado por los lados, sin bloques de 2×2.',
+    ],
+    controls: [
+      'Toca o arrastra para pintar. Clic derecho (o el modo «Marcar vacía») marca la casilla como vacía.',
+      'La tecla X cambia de modo; en el móvil usa el selector bajo el tablero.',
+      'Empieza por las pistas de esquinas y bordes: tienen menos casillas alrededor.',
+    ],
+    generate,
+    create,
+  });
+  LG.tapa = { generate, solve };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // ---- js/puzzles/solyluna.js ----
@@ -3632,7 +4171,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'recorrido',
     name: 'Recorrido',
-    cat: 'caminos',
+    cat: 'rapidos',
     tagline: 'Un solo trazo por todas las casillas, pasando por los números en orden.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 5×5', medium: 'Media 6×6', hard: 'Difícil 7×7', expert: 'Experto 8×8' },
@@ -4222,7 +4761,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'calcudoku',
     name: 'Calcudoku',
-    cat: 'numeros',
+    cat: 'logica',
     tagline: 'Sin repetir en filas ni columnas, y cada jaula suma (o multiplica) su objetivo.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M3 20h17V3M20 20v17" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="5.5" y="11" font-size="7" fill="var(--accent)" font-weight="700">6+</text><text x="22.5" y="11" font-size="7" fill="currentColor" font-weight="700">2÷</text><text x="5.5" y="28" font-size="7" fill="currentColor" font-weight="700">12×</text></svg>',
@@ -4474,7 +5013,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   LG.register({
     id: 'hitori',
     name: 'Hitori',
-    cat: 'numeros',
+    cat: 'pintar',
     tagline: 'Tacha números repetidos sin dejar ninguna zona aislada.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     icon: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="14.5" y="3" width="11" height="11.3" fill="currentColor"/><rect x="25.7" y="25.7" width="11.3" height="11.3" fill="currentColor"/><g font-size="8" font-weight="700" text-anchor="middle" fill="currentColor"><text x="8.7" y="11.6">2</text><text x="31.3" y="11.6">1</text><text x="20" y="23">3</text><text x="8.7" y="34.3">1</text></g><circle cx="20" cy="20.2" r="5.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg>',
@@ -5110,12 +5649,9 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
   const XP = { easy: 10, medium: 20, hard: 35, expert: 50, master: 75 };
   const DAILY_DIFF = ['medium', 'hard', 'easy', 'hard', 'medium', 'expert', 'hard'];
   const CATS = [
-    { id: 'all', name: 'Todos' },
-    { id: 'numeros', name: 'Números' },
-    { id: 'logica', name: 'Lógica' },
-    { id: 'caminos', name: 'Caminos' },
-    { id: 'palabras', name: 'Palabras' },
-    { id: 'rapidos', name: 'Partida rápida' },
+    { id: 'pintar', name: 'Pintar casillas' },
+    { id: 'logica', name: 'Lógica y números' },
+    { id: 'rapidos', name: 'Partidas rápidas' },
   ];
   const TITLES = ['Novato', 'Aprendiz', 'Pensador', 'Analista', 'Estratega', 'Detective', 'Sabio', 'Maestro', 'Gran maestro', 'Leyenda'];
   let session = null; // active play view: { inst, stopTimer, modalOpen, ... }
@@ -5248,6 +5784,7 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
   function route() {
     teardown();
+    document.querySelectorAll('.modal-back').forEach((m) => m.remove());
     window.scrollTo(0, 0);
     const [v, id, diff, seed] = current.replace(/^#\/?/, '').split('/');
     view = v || '';
@@ -5316,13 +5853,16 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
           el('div', null, el('strong', null, p.name), el('span', { class: 'muted small' }, `${labelOf(p, s.diff)}${s.seed.startsWith('daily-') ? ' · Diario' : ''} · ${LG.fmtTime(s.secs || 0)}`)));
       }))) : null;
 
-    let cat = store.get('pref:cat', 'all');
-    const grid = el('section', { class: 'cards' });
-    const chips = CATS.map((c) => el('button', { class: 'chip', onclick: () => { cat = c.id; store.set('pref:cat', cat); draw(); } }, c.name));
-    function draw() {
-      chips.forEach((b, k) => b.classList.toggle('on', CATS[k].id === cat));
-      grid.replaceChildren(...LG.puzzles.filter((p) => cat === 'all' || p.cat === cat).map(card));
-    }
+    // Small tiles by group; tapping one opens its difficulties.
+    const tile = (p) => {
+      const n = P.perGame[p.id];
+      return el('button', { class: 'tile' + (getSave(p.id) ? ' started' : ''), onclick: () => modal((close) => [
+        el('button', { class: 'btn ghost icon-btn sheet-close', title: 'Cerrar', onclick: close }, '✕'), card(p)], { cls: 'sheet' }) },
+        el('span', { class: 'card-icon', html: p.icon }), el('strong', null, p.name),
+        el('span', { class: 'muted' }, n ? `${n} resuelto${n === 1 ? '' : 's'}` : 'Sin estrenar'));
+    };
+    const group = (name, games) => el('section', { class: 'group' }, el('h2', { class: 'section-title' }, name), el('div', { class: 'tiles' }, games.map(tile)));
+    const favs = LG.puzzles.filter((p) => P.perGame[p.id]).sort((a, b) => P.perGame[b.id] - P.perGame[a.id]).slice(0, 3);
     function card(p) {
       let diff = store.get('pref:diff:' + p.id, p.difficulties[0]);
       if (!p.difficulties.includes(diff)) diff = p.difficulties[0];
@@ -5347,11 +5887,10 @@ body.in-play { padding-bottom: env(safe-area-inset-bottom, 0px); }
         el('div', { class: 'seg' }, segs),
         el('div', { class: 'card-foot' }, stat, actions));
     }
-    draw();
 
     shell('', el('main', { class: 'home' }, hero, dailyCard, cont,
-      el('div', { class: 'section-head' }, el('h2', { class: 'section-title' }, 'Juegos'), el('div', { class: 'chips' }, chips)),
-      grid,
+      favs.length ? group('Tus favoritos', favs) : null,
+      CATS.map((c) => group(c.name, LG.puzzles.filter((p) => p.cat === c.id))),
       el('footer', { class: 'foot muted small' }, LG.sync.state === 'synced' ? 'Tu progreso se sincroniza con tu cuenta.' : 'Tu progreso se guarda automáticamente.')));
   }
 

@@ -73,128 +73,27 @@
   }
 
   function create(host, ctx) {
-    const el = LG.el;
     const { n, solution, clue } = generate(ctx.difficulty, ctx.rng);
-    const N = n * n, zones = LG.range(N).map((i) => zone(i, n));
-    const st = new Int8Array(N); // 0 unknown, 1 painted, 2 empty
-    const hinted = new Set();
-    let hist = [], done = false, mode = 'fill', stroke = null;
-    if (ctx.saved) { ctx.saved.st.forEach((v, i) => (st[i] = v)); (ctx.saved.h || []).forEach((i) => hinted.add(i)); }
-
-    const cells = LG.range(N).map((i) => el('div', { class: 'zcell', 'data-i': i }, clue[i] >= 0 ? clue[i] : null));
-    const board = el('div', { class: 'mosaic', style: `--w:${n}` }, cells);
-    const fillBtn = el('button', { class: 'seg-btn', onclick: () => setMode('fill') }, el('span', { class: 'swatch fill' }), 'Pintar');
-    const crossBtn = el('button', { class: 'seg-btn', onclick: () => setMode('cross') }, el('span', { class: 'swatch cross' }), 'Marcar vacía');
-    host.append(el('div', { class: 'nwrap' }, board, el('div', { class: 'seg mode' }, fillBtn, crossBtn)));
-    function setMode(m) { mode = m; fillBtn.classList.toggle('on', m === 'fill'); crossBtn.classList.toggle('on', m === 'cross'); }
-    setMode('fill');
-
-    function fit() {
-      const w = Math.min(host.clientWidth || window.innerWidth - 32, 640) - 4, h = Math.max(window.innerHeight - 230, 260);
-      board.style.setProperty('--cs', Math.max(18, Math.min(46, Math.floor(Math.min(w, h) / n))) + 'px');
-    }
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(host);
-
-    function render() {
-      for (let i = 0; i < N; i++) {
-        const c = cells[i].classList;
-        c.toggle('f', st[i] === 1);
-        c.toggle('x', st[i] === 2);
-        c.toggle('hinted', hinted.has(i));
-        if (clue[i] < 0) continue;
-        const f = zones[i].filter((j) => st[j] === 1).length, u = zones[i].filter((j) => st[j] === 0).length;
-        c.toggle('ok', f === clue[i] && !u);
-        c.toggle('over', ctx.live && (f > clue[i] || f + u < clue[i]));
-      }
-      board.classList.toggle('solved', done);
-    }
-    function checkWin() {
-      if (done || !solution.every((v, i) => (st[i] === 1) === (v === 1))) return;
-      done = true;
-      render();
-      ctx.onWin();
-    }
-    const wrongCells = () => LG.range(N).filter((i) => (st[i] === 1 && !solution[i]) || (st[i] === 2 && solution[i]));
-
-    // A stroke only changes cells that looked like the one it started on.
-    function paint(i) {
-      if (st[i] !== stroke.from || stroke.from === stroke.target) return;
-      stroke.changes.push([i, st[i]]);
-      st[i] = stroke.target;
-      render();
-    }
-    LG.dragCells(board, '.zcell', {
-      w: n,
-      down(i, e) {
-        if (done) return false;
-        const mark = e.button === 2 || mode === 'cross' ? 2 : 1;
-        stroke = { from: st[i], target: st[i] === mark ? 0 : mark, changes: [] };
-        paint(i);
-      },
-      move: paint,
-      up() {
-        if (stroke.changes.length) hist.push(stroke.changes);
-        stroke = null;
-        checkWin();
+    const zones = clue.map((c, i) => zone(i, n));
+    return LG.shade.board(host, ctx, {
+      n, solution,
+      label: (i) => (clue[i] >= 0 ? clue[i] : null),
+      zone: (i) => clue[i] >= 0 && zones[i],
+      mark(st, set) {
+        clue.forEach((c, i) => {
+          if (c < 0) return;
+          const f = zones[i].filter((j) => st[j] === 1).length, u = zones[i].filter((j) => st[j] === 0).length;
+          set(i, 'ok', f === c && !u);
+          set(i, 'over', ctx.live && (f > c || f + u < c));
+        });
       },
     });
-
-    // Outline the 3×3 block of the number under the mouse.
-    let hot = -1;
-    function highlight(i) {
-      if (i === hot) return;
-      if (hot >= 0) zones[hot].forEach((j) => cells[j].classList.remove('zone'));
-      hot = i;
-      if (i >= 0) zones[i].forEach((j) => cells[j].classList.add('zone'));
-    }
-    board.addEventListener('pointerover', (e) => {
-      const c = e.target.closest('.zcell'), i = c ? +c.dataset.i : -1;
-      highlight(i >= 0 && clue[i] >= 0 && !done ? i : -1);
-    });
-    board.addEventListener('pointerleave', () => highlight(-1));
-
-    render();
-    return {
-      save: () => ({ st: Array.from(st), h: [...hinted] }),
-      undo() {
-        if (done) return;
-        const ch = hist.pop();
-        if (!ch) return;
-        for (const [i, v] of ch) st[i] = v;
-        render();
-      },
-      restart() { st.fill(0); hist = []; hinted.clear(); done = false; render(); },
-      check() {
-        const wrong = wrongCells();
-        LG.flash(wrong.map((i) => cells[i]), 'wrong');
-        return wrong.length;
-      },
-      hint() {
-        if (done) return false;
-        const wrong = wrongCells(), pool = wrong.length ? wrong : LG.range(N).filter((i) => solution[i] && st[i] !== 1);
-        if (!pool.length) return false;
-        const i = pool[Math.floor(Math.random() * pool.length)];
-        hist.push([[i, st[i]]]);
-        st[i] = solution[i] ? 1 : 2;
-        hinted.add(i);
-        render();
-        checkWin();
-        return true;
-      },
-      onKey(e) {
-        if (e.key === 'x' || e.key === 'X') { setMode(mode === 'fill' ? 'cross' : 'fill'); return true; }
-        return false;
-      },
-      destroy() { ro.disconnect(); },
-    };
   }
 
   LG.register({
     id: 'mosaico',
     name: 'Mosaico',
-    cat: 'logica',
+    cat: 'pintar',
     tagline: 'Mitad nonograma, mitad buscaminas: pinta las casillas que cuentan los números.',
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     labels: { easy: 'Fácil 6×6', medium: 'Media 10×10', hard: 'Difícil 12×12', expert: 'Experto 15×15' },
